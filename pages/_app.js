@@ -1,7 +1,8 @@
 import '../styles/globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import CookieConsent from '../components/CookieConsent';
-import { Analytics } from '@vercel/analytics/react'; // ✅ ADD THIS
+
+const Analytics = () => null;
 
 export default function App({ Component, pageProps }) {
   return (

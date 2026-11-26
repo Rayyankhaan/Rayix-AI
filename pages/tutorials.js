@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import Link from 'next/link';
 import Layout from '../components/Layout';
+import { SITE_URL } from '../lib/seo';
 
 const tutorials = [
   { emoji:'🚀', title:'Getting Started with ChatGPT', level:'Beginner', duration:'18 min', desc:'Learn the basics of prompting ChatGPT for productivity, writing, and coding tasks.', tags:['ChatGPT','Basics'], youtubeId:'JTxsNm9IdYU', channel:'Dave Nick' },
@@ -66,8 +68,38 @@ export default function TutorialsPage() {
   const [filter, setFilter] = useState('All');
   const filtered = filter === 'All' ? tutorials : tutorials.filter(t => t.level === filter);
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Curated AI Video Tutorials',
+    url: `${SITE_URL}/tutorials`,
+    itemListElement: tutorials.map((t, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'VideoObject',
+        name: t.title,
+        description: t.desc,
+        thumbnailUrl: `https://img.youtube.com/vi/${t.youtubeId}/hqdefault.jpg`,
+        contentUrl: `https://www.youtube.com/watch?v=${t.youtubeId}`,
+        embedUrl: `https://www.youtube.com/embed/${t.youtubeId}`,
+        author: { '@type': 'Person', name: t.channel },
+      },
+    })),
+  };
+
   return (
-    <Layout title="AI Video Tutorials" description="Curated YouTube tutorials for every major AI tool — ChatGPT, Midjourney, Cursor, Claude, Stable Diffusion, LangChain and more.">
+    <Layout
+      title="AI Video Tutorials (Beginner to Advanced) | Rayix AI"
+      description="Curated YouTube tutorials for every major AI tool — ChatGPT, Midjourney, Cursor, Claude, Stable Diffusion, Ollama, and LangChain."
+      keywords="AI video tutorials, ChatGPT tutorial, Midjourney guide, Cursor AI tutorial, Ollama local LLM tutorial"
+      canonicalPath="/tutorials"
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Tutorials' },
+      ]}
+      structuredData={schema}
+    >
       {selected && <VideoModal tutorial={selected} onClose={() => setSelected(null)} />}
 
       {/* Hero */}
@@ -120,7 +152,12 @@ export default function TutorialsPage() {
 
                 {/* Thumbnail */}
                 <div style={{ position:'relative', overflow:'hidden' }}>
-                  <img src={`https://img.youtube.com/vi/${t.youtubeId}/maxresdefault.jpg`} alt={t.title}
+                  <img
+                    src={`https://img.youtube.com/vi/${t.youtubeId}/maxresdefault.jpg`}
+                    alt={`${t.title} — YouTube tutorial by ${t.channel}`}
+                    loading="lazy"
+                    width={480}
+                    height={270}
                     style={{ width:'100%', height:180, objectFit:'cover', display:'block', transition:'transform .5s' }}
                     onError={e=>{ e.target.src=`https://img.youtube.com/vi/${t.youtubeId}/hqdefault.jpg`; }}
                     onMouseEnter={e=>e.target.style.transform='scale(1.05)'}
@@ -174,14 +211,16 @@ export default function TutorialsPage() {
         {/* Bottom CTA */}
         <div style={{ marginTop:52, background:'linear-gradient(135deg,rgba(124,58,237,0.12),rgba(99,102,241,0.08))', border:'1px solid rgba(124,58,237,0.2)', borderRadius:20, padding:'36px 32px', textAlign:'center' }}>
           <div style={{ fontSize:40, marginBottom:12 }}>📺</div>
-          <h3 style={{ fontFamily:'Syne, sans-serif', fontWeight:800, fontSize:20, color:'#f0ecff', marginBottom:8 }}>Want More AI Tutorials?</h3>
-          <p style={{ color:'#8b7fa8', fontSize:14, marginBottom:24 }}>We curate the best AI tutorials every week. Browse all AI topics on YouTube.</p>
-          <a href="https://www.youtube.com/results?search_query=ai+tools+tutorial+2026" target="_blank" rel="noopener noreferrer"
-            style={{ display:'inline-flex', alignItems:'center', gap:8, background:'#dc2626', color:'#fff', textDecoration:'none', padding:'12px 28px', borderRadius:12, fontSize:14, fontWeight:700, transition:'all .2s' }}
-            onMouseEnter={e=>e.currentTarget.style.background='#b91c1c'}
-            onMouseLeave={e=>e.currentTarget.style.background='#dc2626'}>
-            ▶ Browse More on YouTube →
-          </a>
+          <h2 style={{ fontFamily:'Syne, sans-serif', fontWeight:800, fontSize:20, color:'#f0ecff', marginBottom:8 }}>Put These Tutorials Into Practice</h2>
+          <p style={{ color:'#8b7fa8', fontSize:14, marginBottom:24 }}>Browse the verified AI tools directory or build structured prompts right in your browser.</p>
+          <div style={{ display:'flex', justifyContent:'center', gap:12, flexWrap:'wrap' }}>
+            <Link href="/ai-tools" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'linear-gradient(135deg,#7c3aed,#6366f1)', color:'#fff', textDecoration:'none', padding:'12px 24px', borderRadius:12, fontSize:14, fontWeight:700 }}>
+              Browse AI Tools →
+            </Link>
+            <Link href="/prompt-maker" style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(255,255,255,0.08)', color:'#f0ecff', textDecoration:'none', padding:'12px 24px', borderRadius:12, fontSize:14, fontWeight:600 }}>
+              Open Prompt Maker →
+            </Link>
+          </div>
         </div>
       </div>
     </Layout>

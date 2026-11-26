@@ -39,15 +39,23 @@ export default function ContactPage() {
   ];
 
   return (
-    <Layout title="Contact Us" description="Contact Rayix AI — submit an AI tool, report an issue, or partner with us.">
+    <Layout
+      title="Contact Us & Submit an AI Tool"
+      description="Contact Rayix AI — submit a new AI tool for directory verification, report outdated pricing or links, or inquire about partnerships."
+      canonicalPath="/contact"
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Contact' },
+      ]}
+    >
       <div style={{ background:'linear-gradient(135deg,#0f0c29,#1a0f3a)', padding:'56px 24px 40px', textAlign:'center', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ fontSize:48, marginBottom:16 }}>✉️</div>
         <h1 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(28px,5vw,48px)', fontWeight:800, color:'#f0ecff', marginBottom:10, letterSpacing:'-.02em' }}>Get in Touch</h1>
-        <p style={{ color:'#8b7fa8', fontSize:16, maxWidth:440, margin:'0 auto' }}>Questions, tool submissions, or partnerships — fill the form below.</p>
+        <p style={{ color:'#8b7fa8', fontSize:16, maxWidth:440, margin:'0 auto' }}>Questions, tool submissions, or corrections — fill the form below.</p>
       </div>
 
       <div style={{ maxWidth:1000, margin:'0 auto', padding:'48px 24px 80px' }}>
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 2fr', gap:28 }}>
+        <div className="grid-contact">
 
           <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
             <h2 style={{ fontFamily:'Syne, sans-serif', fontWeight:700, fontSize:16, color:'#f0ecff', marginBottom:4 }}>Contact Info</h2>
@@ -78,7 +86,7 @@ export default function ContactPage() {
               <div style={{ textAlign:'center', padding:'40px 20px' }}>
                 <div style={{ fontSize:56, marginBottom:16 }}>🎉</div>
                 <h3 style={{ fontFamily:'Syne, sans-serif', fontWeight:800, fontSize:24, color:'#f0ecff', marginBottom:8 }}>Message Sent!</h3>
-                <p style={{ color:'#8b7fa8', fontSize:14, marginBottom:24 }}>Thanks for reaching out. We'll reply within 24–48 hours.</p>
+                <p style={{ color:'#8b7fa8', fontSize:14, marginBottom:24 }}>Thanks for reaching out. We&apos;ll reply within 24–48 hours.</p>
                 <button onClick={()=>{ setSubmitted(false); setForm({name:'',email:'',subject:'',message:'',honeypot:''}); }}
                   style={{ background:'rgba(255,255,255,0.08)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 24px', color:'#f0ecff', fontSize:13, cursor:'pointer', fontFamily:'inherit' }}>
                   Send Another Message
@@ -97,7 +105,7 @@ export default function ContactPage() {
                   <input type="text" name="honeypot" value={form.honeypot} onChange={e=>setForm(f=>({...f,honeypot:e.target.value}))}
                     style={{ display:'none' }} tabIndex={-1} autoComplete="off" />
 
-                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+                  <div className="grid-two-col">
                     <div>
                       <label style={S.label}>Your Name *</label>
                       <input type="text" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))} placeholder="Your name" required style={S.input}

@@ -14,17 +14,25 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <Layout title="Privacy Policy" description="Rayix AI Privacy Policy — how we collect, use, and protect your data.">
+    <Layout
+      title="Privacy Policy"
+      description="Rayix AI Privacy Policy — how we collect, use, and protect your data."
+      canonicalPath="/privacy"
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Privacy Policy' },
+      ]}
+    >
 
       {/* Hero */}
       <div style={{ background:'linear-gradient(135deg,#0f0c29,#1a0f3a)', padding:'56px 24px 40px', textAlign:'center', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ fontSize:48, marginBottom:16 }}>🔒</div>
         <h1 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(28px,5vw,44px)', fontWeight:800, color:'#f0ecff', marginBottom:10, letterSpacing:'-.02em' }}>Privacy Policy</h1>
         <p style={{ color:'#8b7fa8', fontSize:15, maxWidth:440, margin:'0 auto 12px' }}>
-          We care about your privacy. Here's exactly how we handle your data.
+          We care about your privacy. Here&apos;s exactly how we handle your data.
         </p>
         <span style={{ background:'rgba(124,58,237,0.15)', border:'1px solid rgba(124,58,237,0.3)', color:'#a78bfa', borderRadius:100, padding:'4px 14px', fontSize:12 }}>
-          Last updated: March 2026
+          Last updated: November 2026
         </span>
       </div>
 
@@ -57,7 +65,7 @@ export default function PrivacyPage() {
         {/* Contact CTA */}
         <div style={{ marginTop:40, background:'#1a1330', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'24px 28px', textAlign:'center' }}>
           <div style={{ fontFamily:'Syne, sans-serif', fontWeight:700, fontSize:16, color:'#f0ecff', marginBottom:8 }}>Questions about your privacy?</div>
-          <p style={{ color:'#8b7fa8', fontSize:13, marginBottom:16 }}>We're happy to answer any questions about how we handle your data.</p>
+          <p style={{ color:'#8b7fa8', fontSize:13, marginBottom:16 }}>We&apos;re happy to answer any questions about how we handle your data.</p>
           <a href="mailto:privacy@rayix-ai.com" style={{ display:'inline-block', background:'linear-gradient(135deg,#7c3aed,#6366f1)', color:'#fff', textDecoration:'none', padding:'10px 24px', borderRadius:10, fontSize:13, fontWeight:600 }}>
             📧 Contact Us
           </a>

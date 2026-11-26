@@ -1,0 +1,39 @@
+# Rayix AI
+
+> Independent directory of verified AI tools, foundation AI models, structured prompt templates, side-by-side comparisons, and free browser-based developer utilities.
+
+- Website: https://rayix-ai.vercel.app
+- Editorial & Verification Policy: https://rayix-ai.vercel.app/about
+- Sitemap: https://rayix-ai.vercel.app/sitemap.xml
+
+## Core Directories & Utilities
+
+- [AI Tools Directory](https://rayix-ai.vercel.app/ai-tools): Filterable catalog of 760+ unique AI tools across 36 categories with dedicated profile pages at `/tool/<slug>`.
+- [AI Models Database](https://rayix-ai.vercel.app/ai-models): Foundation language, reasoning, code, image, audio, and video models with context lengths, openness, and official links.
+- [AI Prompt Maker](https://rayix-ai.vercel.app/prompt-maker): Browser-based prompt builder for ChatGPT, Claude, Midjourney, FLUX, Sora, coding, and writing.
+- [Free Developer Tools](https://rayix-ai.vercel.app/free-tools): Client-side Password Generator, Word Counter, Color Picker, JSON Formatter, Base64 Encoder, Markdown Previewer, and SHA Hash Generator.
+- [Side-by-Side Comparisons](https://rayix-ai.vercel.app/compare): Structured comparisons including ChatGPT vs Claude, ChatGPT vs Gemini, Cursor vs GitHub Copilot, and Midjourney vs FLUX.
+
+## 2027 AI Tools Hub
+
+- [Best AI Tools in 2027 (Pillar Guide)](https://rayix-ai.vercel.app/best-ai-tools-2027)
+- [Best Free AI Tools in 2027](https://rayix-ai.vercel.app/best-free-ai-tools-2027)
+- [Best AI Tools for Students in 2027](https://rayix-ai.vercel.app/best-ai-tools-for-students-2027)
+- [Best AI Tools for Developers in 2027](https://rayix-ai.vercel.app/best-ai-tools-for-developers-2027)
+- [Best AI Coding Tools in 2027](https://rayix-ai.vercel.app/best-ai-coding-tools-2027)
+- [Best AI Image Generators in 2027](https://rayix-ai.vercel.app/best-ai-image-generators-2027)
+- [Best AI Video Generators in 2027](https://rayix-ai.vercel.app/best-ai-video-generators-2027)
+- [Best AI Writing Tools in 2027](https://rayix-ai.vercel.app/best-ai-writing-tools-2027)
+- [Best AI Research Tools in 2027](https://rayix-ai.vercel.app/best-ai-research-tools-2027)
+- [Best AI Tools for Business in 2027](https://rayix-ai.vercel.app/best-ai-tools-for-business-2027)
+- [Best AI Tools for Productivity in 2027](https://rayix-ai.vercel.app/best-ai-tools-for-productivity-2027)
+- [Best AI Chatbots in 2027](https://rayix-ai.vercel.app/best-ai-chatbots-2027)
+- [Best ChatGPT Alternatives in 2027](https://rayix-ai.vercel.app/best-chatgpt-alternatives-2027)
+- [Best AI Agents in 2027](https://rayix-ai.vercel.app/best-ai-agents-2027)
+- [Best Open-Source AI Models in 2027](https://rayix-ai.vercel.app/best-open-source-ai-models-2027)
+
+## Category & Model Hubs
+
+- `/ai-tools/free`, `/ai-tools/coding`, `/ai-tools/image-generators`, `/ai-tools/video-generators`, `/ai-tools/writing`, `/ai-tools/productivity`, `/ai-tools/research`, `/ai-tools/design`, `/ai-tools/education`, `/ai-tools/audio`
+- `/models/open-source`, `/models/llm`, `/models/image-generation`, `/models/video-generation`
+- `/prompts/image`, `/prompts/video`, `/prompts/coding`, `/prompts/writing`

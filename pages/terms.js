@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Layout from '../components/Layout';
 
 const sections = [
@@ -15,7 +16,15 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <Layout title="Terms of Service" description="Rayix AI Terms of Service — rules and guidelines for using our platform.">
+    <Layout
+      title="Terms of Service"
+      description="Rayix AI Terms of Service — rules and guidelines for using our platform."
+      canonicalPath="/terms"
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Terms of Service' },
+      ]}
+    >
 
       {/* Hero */}
       <div style={{ background:'linear-gradient(135deg,#0f0c29,#1a0f3a)', padding:'56px 24px 40px', textAlign:'center', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
@@ -25,7 +34,7 @@ export default function TermsPage() {
           Please read these terms carefully before using Rayix AI.
         </p>
         <span style={{ background:'rgba(124,58,237,0.15)', border:'1px solid rgba(124,58,237,0.3)', color:'#a78bfa', borderRadius:100, padding:'4px 14px', fontSize:12 }}>
-          Last updated: March 2026
+          Last updated: November 2026
         </span>
       </div>
 
@@ -37,7 +46,7 @@ export default function TermsPage() {
           <div>
             <div style={{ fontFamily:'Syne, sans-serif', fontWeight:700, fontSize:15, color:'#a5b4fc', marginBottom:6 }}>The short version</div>
             <p style={{ color:'#8b7fa8', fontSize:13, lineHeight:1.7, margin:0 }}>
-              Use Rayix AI fairly, don't abuse it, respect third-party tool owners, and understand that tool listings are for information only — we don't own or operate any of the tools listed.
+              Use Rayix AI fairly, don&apos;t abuse it, respect third-party tool owners, and understand that tool listings are for information only — we don&apos;t own or operate any of the tools listed.
             </p>
           </div>
         </div>
@@ -58,10 +67,10 @@ export default function TermsPage() {
         {/* Contact CTA */}
         <div style={{ marginTop:40, background:'#1a1330', border:'1px solid rgba(255,255,255,0.07)', borderRadius:16, padding:'24px 28px', textAlign:'center' }}>
           <div style={{ fontFamily:'Syne, sans-serif', fontWeight:700, fontSize:16, color:'#f0ecff', marginBottom:8 }}>Questions about these terms?</div>
-          <p style={{ color:'#8b7fa8', fontSize:13, marginBottom:16 }}>We're happy to clarify anything in plain English.</p>
-          <a href="/contact" style={{ display:'inline-block', background:'linear-gradient(135deg,#7c3aed,#6366f1)', color:'#fff', textDecoration:'none', padding:'10px 24px', borderRadius:10, fontSize:13, fontWeight:600 }}>
+          <p style={{ color:'#8b7fa8', fontSize:13, marginBottom:16 }}>We&apos;re happy to clarify anything in plain English.</p>
+          <Link href="/contact" style={{ display:'inline-block', background:'linear-gradient(135deg,#7c3aed,#6366f1)', color:'#fff', textDecoration:'none', padding:'10px 24px', borderRadius:10, fontSize:13, fontWeight:600 }}>
             📧 Contact Us
-          </a>
+          </Link>
         </div>
       </div>
     </Layout>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
+import { SITE_URL } from '../lib/seo';
 
 const S = {
   input: { width:'100%', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 14px', color:'#f0ecff', fontSize:13, fontFamily:'inherit', outline:'none' },
@@ -29,7 +30,12 @@ function PasswordGenerator() {
     setCopied(false);
   };
 
-  useEffect(()=>{ generate(); },[]);
+  useEffect(() => {
+    const sets = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+    let pass = '';
+    for (let i = 0; i < 16; i++) pass += sets[Math.floor(Math.random() * sets.length)];
+    setPassword(pass);
+  }, []);
 
   const copy = () => { navigator.clipboard.writeText(password); setCopied(true); setTimeout(()=>setCopied(false),2000); };
 
@@ -271,14 +277,14 @@ function MarkdownPreviewer() {
     .replace(/\n/g,'<br/>');
 
   return (
-    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,height:400}}>
+    <div className="grid-two-col" style={{gap:16,minHeight:360}}>
       <div style={{display:'flex',flexDirection:'column',gap:8}}>
         <label style={S.label}>Markdown Input</label>
-        <textarea value={md} onChange={e=>setMd(e.target.value)} style={{...S.input,flex:1,resize:'none',fontFamily:'monospace',lineHeight:1.6}} />
+        <textarea value={md} onChange={e=>setMd(e.target.value)} style={{...S.input,flex:1,minHeight:260,resize:'vertical',fontFamily:'monospace',lineHeight:1.6}} />
       </div>
       <div style={{display:'flex',flexDirection:'column',gap:8}}>
         <label style={S.label}>Preview</label>
-        <div style={{flex:1,...S.card,overflow:'auto',lineHeight:1.7,color:'#c4b5fd',fontSize:14}} dangerouslySetInnerHTML={{__html:toHtml(md)}}/>
+        <div style={{flex:1,minHeight:260,...S.card,overflow:'auto',lineHeight:1.7,color:'#c4b5fd',fontSize:14}} dangerouslySetInnerHTML={{__html:toHtml(md)}}/>
       </div>
     </div>
   );
@@ -337,13 +343,34 @@ export default function FreeToolsPage() {
   const currentTool = tools.find(t => t.id === activeTool);
   const ToolComponent = currentTool?.component;
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Rayix AI Free Developer Tools',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web Browser',
+    url: `${SITE_URL}/free-tools`,
+    description: '7 free browser-based developer utilities: password generator, word counter, color picker, JSON formatter, Base64 encoder, Markdown previewer, and SHA hash generator.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+
   return (
-    <Layout title="Free Online Tools" description="Free browser-based tools for developers — password generator, word counter, JSON formatter, color picker, Base64, hash generator. No signup required.">
+    <Layout
+      title="Free Online Developer Tools (No Signup)"
+      description="Free browser-based tools for developers — password generator, word counter, JSON formatter, color picker, Base64, Markdown previewer, and SHA hash generator. Runs 100% client-side."
+      keywords="free developer tools online, JSON formatter, Base64 encoder, password generator, word counter, SHA-256 hash generator"
+      canonicalPath="/free-tools"
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: 'Free Tools' },
+      ]}
+      structuredData={schema}
+    >
 
       {/* Header */}
       <div style={{ background:'linear-gradient(135deg,#0f1a0f,#0a1a2e)', padding:'48px 24px 32px', borderBottom:'1px solid rgba(255,255,255,0.06)', textAlign:'center' }}>
         <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(16,185,129,0.12)', border:'1px solid rgba(16,185,129,0.25)', color:'#6ee7b7', borderRadius:100, padding:'5px 16px', fontSize:12, marginBottom:16 }}>
-          🆓 100% Free · No Signup · No Ads · Works Offline
+          🆓 100% Free · No Signup · No Ads · Client-Side
         </div>
         <h1 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(26px,5vw,44px)', fontWeight:800, color:'#f0ecff', marginBottom:10, letterSpacing:'-.02em' }}>
           Free Developer Tools
@@ -354,7 +381,7 @@ export default function FreeToolsPage() {
       </div>
 
       <div style={{ maxWidth:1100, margin:'0 auto', padding:'28px 16px 60px' }}>
-        <div style={{ display:'grid', gridTemplateColumns:'200px 1fr', gap:20 }}>
+        <div className="grid-sidebar-tool">
 
           {/* Sidebar */}
           <div>

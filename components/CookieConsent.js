@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -39,7 +40,7 @@ export default function CookieConsent() {
           </div>
           <p style={{ color:'#8b7fa8', fontSize:12, lineHeight:1.6, margin:0 }}>
             We use cookies for analytics and advertising (Google AdSense). By accepting, you consent to our use of cookies as described in our{' '}
-            <a href="/privacy" style={{ color:'#a78bfa', textDecoration:'underline' }}>Privacy Policy</a>.
+            <Link href="/privacy" style={{ color:'#a78bfa', textDecoration:'underline' }}>Privacy Policy</Link>.
             You can decline non-essential cookies.
           </p>
         </div>
